@@ -1,3 +1,19 @@
+// Target date: January 10, 2027 00:00:00 Colombian Time (UTC-5)
+const TARGET_DATE = new Date('2027-01-10T00:00:00-05:00');
+
+function updateCountdown() {
+  const diff = Math.max(0, TARGET_DATE - new Date());
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+  document.getElementById('days').textContent = days;
+  document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+  document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+}
+
 // Lightbox for gallery photos
 function setupLightbox() {
   const lightbox = document.createElement('div');
@@ -99,6 +115,8 @@ function updateAnniversaryBanner() {
 }
 
 // Init
+updateCountdown();
+setInterval(updateCountdown, 1000);
 updateAnniversaryBanner();
 setInterval(updateAnniversaryBanner, 60 * 1000);
 setupCarousels();
