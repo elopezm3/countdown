@@ -1,5 +1,5 @@
-// Target date: January 10, 2027 00:00:00 Colombian Time (UTC-5)
-const TARGET_DATE = new Date('2027-01-10T00:00:00-05:00');
+// Target date: January 10, 2027 17:00:00 Colombian Time (UTC-5)
+const TARGET_DATE = new Date('2027-01-10T17:00:00-05:00');
 
 function updateCountdown() {
   const diff = Math.max(0, TARGET_DATE - new Date());
