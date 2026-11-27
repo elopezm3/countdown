@@ -88,49 +88,47 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: rgba(139, 0, 0, 0.15);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(200, 30, 30, 0.25);
-  border-radius: 16px;
-  padding: 1.5rem 1.2rem;
-  min-width: 100px;
-  transition: transform 0.3s ease;
-}
-
-.time-block:hover {
-  transform: translateY(-4px);
-  background: rgba(139, 0, 0, 0.25);
+  padding: 0 0.6rem;
+  min-width: 5.5rem;
 }
 
 .number {
   font-family: 'Playfair Display', serif;
-  font-size: 3.5rem;
-  font-weight: 700;
+  font-size: 5rem;
+  font-weight: 400;
   line-height: 1;
-  background: linear-gradient(180deg, #fff, #ff4444);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #fff;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-shadow: 0 2px 30px rgba(204, 17, 0, 0.45);
 }
 
 .label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
   color: rgba(255, 255, 255, 0.6);
-  margin-top: 0.5rem;
+  margin-top: 0.6rem;
 }
 
 .separator {
   font-family: 'Playfair Display', serif;
-  font-size: 2.5rem;
-  color: rgba(255, 255, 255, 0.3);
-  padding-bottom: 1.2rem;
+  font-size: 3rem;
+  color: #ff4444;
+  opacity: 0.6;
+  padding-bottom: 2.2rem;
+}
+
+.hero-date {
+  margin-top: 2rem;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.75);
 }
 
 /* Message */
 .message {
-  text-align: center;
+  text-align: left;
   padding: 3rem 1rem;
   max-width: 650px;
   margin: 0 auto;
@@ -139,10 +137,21 @@ main {
 .message p {
   font-family: 'Playfair Display', serif;
   font-size: 1.25rem;
-  line-height: 1.9;
-  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.9);
+  text-wrap: pretty;
+}
+
+.message p + p {
+  margin-top: 1.5rem;
+}
+
+.message .pd {
   font-style: italic;
-  position: relative;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.65);
+  padding-left: 1rem;
+  border-left: 2px solid rgba(255, 68, 68, 0.5);
 }
 
 .message p::before,
@@ -363,18 +372,27 @@ main {
     font-size: 2rem;
   }
 
+  .countdown {
+    gap: 0;
+    flex-wrap: nowrap;
+  }
+
   .time-block {
-    min-width: 70px;
-    padding: 1rem 0.8rem;
+    min-width: 0;
+    padding: 0 0.3rem;
   }
 
   .number {
-    font-size: 2.2rem;
+    font-size: 2.8rem;
+  }
+
+  .label {
+    font-size: 0.85rem;
   }
 
   .separator {
     font-size: 1.8rem;
-    padding-bottom: 0.8rem;
+    padding-bottom: 1.6rem;
   }
 
   .message p {
@@ -407,5 +425,16 @@ main {
   .memory-text {
     font-size: 1rem;
     line-height: 1.7;
+  }
+}
+
+button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
   }
 }
